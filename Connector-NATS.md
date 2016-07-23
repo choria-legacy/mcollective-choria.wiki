@@ -39,17 +39,7 @@ You can hard code the server list, see the Configuration Refernece
 Server TLS Setup
 ----------------
 
-When running as root it assumes it's a server and so SSL settings are as per a Puppet Agent:
-
-```
-plugin.nats.cert_file = /etc/puppetlabs/puppet/ssl/certs/identity.pem
-plugin.nats.private_key_file = /etc/puppetlabs/puppet/ssl/private_keys/identity.pem
-plugin.nats.ca_file = /etc/puppetlabs/puppet/ssl/certs/ca.pem
-```
-
-Here `identity` is what's configured in the `server.cfg` and it assumes this is the same as the Puppet certname
-
-These are the defaults when running as root, no need to configure these.
+When running as root it assumes it's a server and so SSL settings are as per a Puppet Agent.
 
 Client TLS Setup
 ----------------
