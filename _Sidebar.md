@@ -8,3 +8,6 @@
  * [Overview](Security-Overview)
  * [REST Server Guide](Security-REST)
  * [Message Structure](Security-Messages)
+
+### Plugin Packager
+ * [Overview](Plugin-Packager)
