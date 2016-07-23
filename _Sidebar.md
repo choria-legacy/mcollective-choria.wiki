@@ -1,13 +1,9 @@
-### Application Orchestrator
- * [Overview](Application-Orchestrator)
+### General
+ * [Application Orchestrator](Application-Orchestrator)
+ * [NATS Connector](Connector-NATS)
+ * [Security Plugin](Security-Overview)
+ * [Plugin Packager](Plugin-Packager)
 
-### NATS.io Connector
- * [Overview](Connector-NATS)
-
-### Security
- * [Overview](Security-Overview)
+### Development Info
  * [REST Server Guide](Security-REST)
  * [Message Structure](Security-Messages)
-
-### Plugin Packager
- * [Overview](Plugin-Packager)
