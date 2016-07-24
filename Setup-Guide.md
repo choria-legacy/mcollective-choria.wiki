@@ -10,9 +10,9 @@ Setting up should involve a minimum of steps, all of which can be automated usin
 
 To achieve a truly zero configuration setup you either need to host your NATS, PuppetDB and Puppet on the same node resolvable as `puppet` or configure a few things.
 
-SRV records is a good way to separate your servers and have Choria - and Puppet - find the component parts automatically. If you want you can also configure it manually in the config files.
+[Using SRV records](SRV-Records) is a good way to separate your servers and have Choria - and Puppet - find the component parts automatically. If you want you can also configure it manually in the config files.
 
-Setting the settings in both `/etc/puppetlabs/mcollective/client.cfg` and `/etc/puppetlabs/mcollective/server.cfg` means you do not need any client specific config in `~/.mcollective`.
+Setting your settings in both `/etc/puppetlabs/mcollective/client.cfg` and `/etc/puppetlabs/mcollective/server.cfg` means you do not need any client specific config in `~/.mcollective`.
 
 ## Enabling Components
 
