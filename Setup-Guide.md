@@ -42,6 +42,10 @@ The cert should be signed on your master and the tool will download and cache it
 
 This will prepare your client to connect to `NATS`, `Puppet Server` and `PuppetDB`.
 
+## Puppet Application Orchestration
+
+Using the Puppet Application Orchestration system requires additional setup of your Puppet infrastructure, refer to the [Application Orchestrator](Application-Orchestrator) docs
+
 ## Locating Puppet, PuppetCA and PuppetDB
 
 By default the domain it will lookup SRV records in defaults to that from `facter networking.domain` but you can configure it to a specific domain using `choria.srv_domain = other.net`.
