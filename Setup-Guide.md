@@ -1,6 +1,6 @@
 ## Requirements
 
-These plugins require you to use the Puppet 4 AIO version of Puppet, you need to use Puppet Server for a master and optionally have PuppetDB installed.
+These plugins require you to use the Puppet 4 AIO version of Puppet, you need to use Puppet Server for a master and optionally have PuppetDB installed to use it as a discovery source.
 
 Each managed node needs SSL certificates, these plugins will use the same ones created by Puppet.  Thus you need to first have a fully working Puppet setup.
 
