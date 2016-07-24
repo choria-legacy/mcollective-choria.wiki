@@ -7,11 +7,6 @@ a multi node deployment.
 This orchestrator interprets the environment graphs Puppet produces and runs your nodes
 in the right order.
 
-To combat issues with concurrent scheduled or manual runs it will disable Puppet on all nodes
-at start of the run and enable them right before interacting with them to start runs, this way
-it does have some defence against inconsistent run states and reports though it is not 100%
-fool proof.
-
 It uses the standard Puppet agent, best installed with `ripienaar/mcollective_agent_puppet`.
 
 Usage
@@ -146,8 +141,11 @@ Setup
 
 Setting up involves a few things, the instructions below work with the FOSS stack
 
-First you should have the `ripienaar/mcollective-security-puppet` plugin working and
-it's certificates etc.
+You should have security certificates setup for Choria, run `mco choria request_cert` if not.
+
+Your Puppet Server is found by looking up SRV records `_x-puppet._tcp.example.net` and can be
+configured manually using `choria.puppetserver_host` and `choria.puppetserver_port`, if neither
+is found it will use `puppet:8140`.
 
 On your PuppetServer use the `puppetlabs/puppet_authorization` module to add a authorization rule:
 
