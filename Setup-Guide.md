@@ -19,9 +19,11 @@ Setting the settings in both `/etc/puppetlabs/mcollective/client.cfg` and `/etc/
 Sample settings for the `server.cfg` and `client.cfg` files are below:
 
 ```
-default_discovery_method = choria
 securityprovider = choria
 connector = nats
+
+# if you wish to use PuppetDB for discovery
+default_discovery_method = choria
 ```
 
 With either relying on default names or SRV records as below this should be all you need.
