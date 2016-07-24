@@ -41,6 +41,7 @@ Application Options
     -c, --config FILE                Load configuration from file rather than default
     -v, --verbose                    Be verbose
     -h, --help                       Display this screen```
+```
 
 Example
 -------
