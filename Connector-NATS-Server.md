@@ -71,7 +71,7 @@ nodes, you can generate unique new certificates if you like.
 
 In the `routes` section just configure a full mesh, node 1 to 2 and 3, node 2 to 1 and 3 and so forth.
 
-NATS can be downloaded from [GitHub Release Page][https://github.com/nats-io/gnatsd/releases).
+NATS can be downloaded from [GitHub Release Page](https://github.com/nats-io/gnatsd/releases).
 
 Run NATS:
 
