@@ -1,5 +1,5 @@
 ### [Setup Guide](Setup-Guide)
-### [NATS Setup)(Connector-NATS-Server)
+### [NATS Setup](Connector-NATS-Server)
 
 ### General
  * [Application Orchestrator](Application-Orchestrator)
