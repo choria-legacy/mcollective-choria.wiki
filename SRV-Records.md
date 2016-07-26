@@ -9,7 +9,7 @@ By default the domain it will lookup SRV records in defaults to that from `facte
 |puppetca  |_x-puppet-ca._tcp          |choria.puppetca_host           |puppet     |                           |
 |          |_x-puppet._tcp             |choria.puppetca_port           |8140       |                           |
 |puppetdb  |_x-puppet-db._tcp          |choria.puppetdb_host           |puppet     |Must be the SSL port       |
-|          |_x-puppet._tcp             |choria.puppetdb_port           |8081       |                           |
+|          |_x-puppet._tcp             |choria.puppetdb_port           |8081       |Ignores SRV port           |
 |middleware|_mcollective-server._tcp   |choria.middleware_hosts        |puppet:4222|Comma sep list of host:port|
 |          |_x-puppet-mcollective._tcp |                               |           |                           |
 
