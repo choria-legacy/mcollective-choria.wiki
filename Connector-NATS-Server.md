@@ -1,12 +1,10 @@
-Setting up NATS.io for MCollective
-==================================
+## Setting up NATS.io for MCollective
 
 A module will be written, but for now here's a manual guide to installing NATS.io.
 
 NATS is a Go application so distributed as a single binary, there is also a Docker image.
 
-Deployment Overview
--------------------
+### Deployment Overview
 
 By default the NATS connector will attmpet to connect to `puppet:4222`, you can also add
 SRV records to the NATS servers:
@@ -23,8 +21,7 @@ Puppet infrastructure.
 This is in aid of getting a Just Works setup when combined with the `mcolective_connector_nats`
 and `mcollective_security_puppet` plugins.
 
-Configuring:
-------------
+### Configuring:
 
 A 3 node cluster is recommended, but to test or get going you can happily use 1 node, it will
 scale to a very large number of nodes even on one node
@@ -77,7 +74,6 @@ In the `routes` section just configure a full mesh, node 1 to 2 and 3, node 2 to
 NATS can be downloaded from [GitHub Release Page][https://github.com/nats-io/gnatsd/releases).
 
 Run NATS:
-
 
 ```
 gnatsd --config /path/to/gnatsd.conf -DV
