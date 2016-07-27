@@ -158,6 +158,17 @@ mcollective::plugin_classes:
 
 Setting up Application Orchestration requires some tweaking of your Puppet setup, see [this guide](Application-Orchestrator).
 
+### Whitelist only a specific list of certificates
+
+The security plugin does a decent default job of securing your site, you can add some extra security by configuring a few settings like whitelists of certs.  See the [specific plugin documentation](Security-Overview) for background and howto limit certs.
+
+You'd set these settings like:
+
+```
+mcollective_choria::server_config:
+  certname_whitelist = jack,jill,/\.mcollective$/
+```
+
 ### Manual config service locations
 
 It's strongly recommended that you use SRV records, this is not always possible, you can configure things manually:
