@@ -11,7 +11,8 @@ Includes:
    * A Discovery plugin for PuppetDB
    * An Orchestrator for the [Puppet Multi Node Applications](https://docs.puppet.com/pe/latest/app_orchestration_overview.html)
    * Shared configuration of SSL and other properties
-   * Support for SRV records for configuration to atain a zero config setup
+   * Support for SRV records for configuration to attain a zero config setup
+   * Full end to end Authentication, Authorization and Auditing out of the box
 
 ## Deployment Guide
 
@@ -59,6 +60,8 @@ _x-puppet-db._tcp            IN  SRV 10  0 8081  puppetdb1.example.net.
 
 If you do not set the CA and DB addresses they will use `_x-puppet._tcp`.  The domain queried will be the same as the domain the node is in, you can adjust this using the `choria.srv_domain` config option, see below.
 
+In the Optional Next Steps section configuring these manually without DNS is covered.
+
 ### Configure MCollective
 
 Grab the `ripienaar/mcollective` module, it should bring in Choria and a number of other modules and include it on your nodes:
@@ -72,8 +75,10 @@ All configuration is done using Hiera (though you can pass in arguments directly
 ```
 # a node with this will have the `mco` cli
 mcollective::client: true
+
+# enable PuppetDB discovery as default, requires --dm choria on CLI otherwise
 mcollective::client_config:
-  default_discovery_method: "choria"  # uses PuppetDB for discovery
+  default_discovery_method: "choria"
   
 # allows my cert to perform any actions on any nodes, default is deny
 mcollective::site_policies:
@@ -83,14 +88,14 @@ mcollective::site_policies:
     facts: "*"
     classes: "*"
 
-# installs compilers on your node if you do not already 
+# if you wish to manage EventMachine yourself, perhaps using native packages, set this:
+# mcollective_choria::manage_gem_dependencies: false
+
+# installs compilers on your node if you do not already and do not manage the EventMachine yourself
 mcollective_choria::package_dependencies:
   "gcc": present
   "gcc-c++": present
   "make": present
-
-# if you wish to manage EventMachine yourself, perhaps using native packages, set this:
-# mcollective_choria::manage_gem_dependencies: false
 ```
 
 At this point you should have a fully configured suite of plugins, your clients each need unique certificates, they get this by running:
@@ -99,9 +104,9 @@ At this point you should have a fully configured suite of plugins, your clients 
 $ mco choria request_cert
 ```
 
-They'll make a certificate request to the Puppet CA where the administrators have to sign it, the certname will be in the form `user.mcollective` where `user` is your user name.
+This will make a certificate request to the Puppet CA where the administrators have to sign it, the certname will be in the form `user.mcollective` where `user` is your user name.
 
-## Next Steps
+## Optional Next Steps
 
 ### Authorization, Auditing and Authentication
 
@@ -148,6 +153,10 @@ You can then include it in your setup by adding this to the appropriate Hiera ti
 mcollective::plugin_classes:
   - mcollective_agent_youragent
 ```
+
+### Application Orchestration
+
+Setting up Application Orchestration requires some tweaking of your Puppet setup, see [this guide](Application-Orchestrator).
 
 ### Manual config service locations
 
