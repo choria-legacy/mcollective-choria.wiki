@@ -1,0 +1,140 @@
+A distribution of plugins for MCollective designed to give a very smooth and streamlined experience in getting started when using the Puppet 4 AIO connected to a Puppet Server.
+
+The main goal is ease of use and setup while remaining secure. It shares a security model with Puppet and reuse certificates made using the PuppetCA everywhere. Every connection that leaves any node is using HTTPS or TLS, every MCollective request is signed and secured using the Puppet CA.
+
+## Deployment Guide
+
+### Requirements
+
+You must use the AIO version of Puppet and it must be communicating with a Puppet Master / Puppet Server, it needs the standard named SSL certificates in place.
+
+If you want to optionally use PuppetDB as a cached discovery source for MCollective you need to use PuppetDB newer than `4.0.0` and it needs to reachable over HTTPS from your client machines.
+
+If you want to use the Cross node Application Orchestrator you need to be using Puppet Server and configure it to enable this feature.
+
+The NATS gem requires EventMachine which unfortunately needs compilers on your nodes.  If you wish to package your gems yourself you can do that.
+
+### NATS middleware
+
+You need a middleware broker, these plugins are built around [NATS.io](https://nats.io).  Ideally you would deploy it over exactly 3 machines but a single machine can do for testing.
+
+Pick 3 machines also managed by AIO Puppet and with certificates.
+
+Install the `ripienaar/nats` module and include it on your 3 machines:
+
+```
+class{"nats":
+  servers => ["nats1.example.net", "nats2.example.net", "nats3.example.net"],
+  routes_password => "S3cret!"
+}
+```
+
+For a single machine you can just `include nats`.
+
+If you installed a single node only on your Puppet Master/Puppet Server and it's resolvable as `puppet` then ensure your nodes can communicate on port `4222` and that should be it.
+
+### DNS SRV Records
+
+By default the Puppet Server, PuppetDB and NATS are all used on the `puppet` hostname just like Puppet does.  You can split things up, I recommend SRV records for this.
+
+```
+_x-puppet-mcollective._tcp   IN  SRV 10  0 4222  nats1.example.net.
+_x-puppet-mcollective._tcp   IN  SRV 11  0 4222  nats2.example.net.
+_x-puppet-mcollective._tcp   IN  SRV 12  0 4222  nats3.example.net.
+_x-puppet._tcp               IN  SRV 10  0 8140  puppet1.example.net.
+_x-puppet-ca._tcp            IN  SRV 10  0 8140  puppetca1.example.net.
+_x-puppet-db._tcp            IN  SRV 10  0 8081  puppetdb1.example.net.
+```
+
+If you do not set the CA and DB addresses they will use `_x-puppet._tcp`.  The domain queried will be the same as the domain the node is in, you can adjust this using the `choria.srv_domain` config option, see below.
+
+### Configure MCollective
+
+Grab the `ripienaar/mcollective` module, it should bring in Choria and a number of other modules and include it on your nodes:
+
+```
+include mcollective
+```
+
+All configuration is done using Hiera (though you can pass in arguments directly or from a ENC of course).
+
+```
+# a node with this will have the `mco` cli
+mcollective::client: true
+mcollective::client_config:
+  default_discovery_method: "choria"  # uses PuppetDB for discovery
+  
+# allows my cert to perform any actions on any nodes, default is deny
+mcollective::site_policies:
+  - action: "allow"
+    callers: "choria=rip.mcollective"
+    actions: "*"
+    facts: "*"
+    classes: "*"
+
+# installs compilers on your node if you do not already 
+mcollective_choria::package_dependencies:
+  "gcc": present
+  "gcc-c++": present
+  "make": present
+
+# if you wish to manage EventMachine yourself, perhaps using native packages, set this:
+# mcollective_choria::manage_gem_dependencies: false
+```
+
+At this point you should have a fully configured suite of plugins, your clients each need unique certificates, they get this by running:
+
+```
+$ mco choria request_cert
+```
+
+They'll make a certificate request to the Puppet CA where the administrators have to sign it, the certname will be in the form `user.mcollective` where `user` is your user name.
+
+## Next Steps
+
+### Authorization, Auditing and Authentication
+
+Auditing is setup to log into the AIO logdir for your platform in a file `mcollective-audit.log`, it will not be rotated as sites tend to have their own policies, you should set up logrotation.
+
+By default all requests to any RPC agent is disabled, the above example `mcollective::site_policies` allows 1 cert to do anything, it's strongly recommended you maange specific access rights.
+
+You can set to default allow though:
+
+```
+# site wide
+mcollective::policy_default: allow
+
+# specific plugin based
+mcollective_agent_puppet::policy_default: allow
+```
+
+The format of policies are those accepted by the [Action Policy](https://github.com/puppetlabs/mcollective-actionpolicy-auth) system
+
+### Configure Plugins
+
+Individual plugin packages can be configured via Hiera too:
+
+```
+mcollective_agent_puppet::common_config:
+  "splay": false
+  "signal_daemon": true
+```
+
+This will write `/etc/puppetlabs/mcollective/plugin.d/puppet.cfg` you can also set `server_config` and `client_config`.
+
+### Distributing your own plugins
+
+There is a plugin packager for packaging agents into Puppet Modules, make your agent as normal and do:
+
+```
+$ cd youragent
+$ mco plugin package --format aiomodulepackage --vendor yourco
+```
+
+You can then include it in your setup by adding this to the appropriate Hiera tier:
+
+```
+mcollective::plugin_classes:
+  - mcollective_agent_youragent
+```
+
