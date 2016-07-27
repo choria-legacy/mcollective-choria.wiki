@@ -16,7 +16,7 @@ For a standalone node just `include nats`.
 
 This will on a Puppet AIO server set up a service configured to only accept TLS verified connections from client certs signed by the Puppet CA.
 
-Client connections will use port `4222`, cluster peer traffic over `4223` and you can connect to the NATS monitoring port on port `8222`.
+Client connections will use port `4222`, cluster peer traffic over `4223` and you can connect to the NATS monitoring port on port `8222`.  You will need to arrange for these to be open on your firewalls.
 
 ### Deployment Overview
 
