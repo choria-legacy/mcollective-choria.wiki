@@ -80,7 +80,7 @@ mcollective::client: true
 mcollective::client_config:
   default_discovery_method: "choria"
   
-# allows my cert to perform any actions on any nodes, default is deny
+# allows my cert to perform any actions on any nodes, default is deny, uses actionpolicy
 mcollective::site_policies:
   - action: "allow"
     callers: "choria=rip.mcollective"
@@ -112,15 +112,15 @@ This will make a certificate request to the Puppet CA where the administrators h
 
 Auditing is setup to log into the AIO logdir for your platform in a file `mcollective-audit.log`, it will not be rotated as sites tend to have their own policies, you should set up logrotation.
 
-By default all requests to any RPC agent is disabled, the above example `mcollective::site_policies` allows 1 cert to do anything, it's strongly recommended you maange specific access rights.
+By default all requests to any RPC agent is disabled, the above example `mcollective::site_policies` allows 1 cert to do anything, it's strongly recommended you manage specific access rights.
 
 You can set to default allow though:
 
 ```
-# site wide
+# site wide for all agents
 mcollective::policy_default: allow
 
-# specific plugin based
+# or a specific agent based
 mcollective_agent_puppet::policy_default: allow
 ```
 
@@ -135,6 +135,8 @@ mcollective_agent_puppet::common_config:
   "splay": false
   "signal_daemon": true
 ```
+
+This is like setting `plugin.puppet.splay = false` and `plugin.puppet.signal_daemon = true`.  This only works with plugins distributed using the module based packagers (see below)
 
 This will write `/etc/puppetlabs/mcollective/plugin.d/puppet.cfg` you can also set `server_config` and `client_config`.
 
