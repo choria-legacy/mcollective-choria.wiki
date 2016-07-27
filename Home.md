@@ -106,6 +106,8 @@ $ mco choria request_cert
 
 This will make a certificate request to the Puppet CA where the administrators have to sign it, the certname will be in the form `user.mcollective` where `user` is your user name.
 
+You can now use the [Puppet Agent](https://github.com/puppetlabs/mcollective-puppet-agent), [Package Agent](https://github.com/puppetlabs/mcollective-package-agent), [Service Agent](https://github.com/puppetlabs/mcollective-service-agent) and [File Manager Agent](https://github.com/puppetlabs/mcollective-filemgr-agent).
+
 ## Optional Next Steps
 
 ### Authorization, Auditing and Authentication
