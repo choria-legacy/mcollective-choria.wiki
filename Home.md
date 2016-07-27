@@ -149,3 +149,20 @@ mcollective::plugin_classes:
   - mcollective_agent_youragent
 ```
 
+### Manual config service locations
+
+It's strongly recommended that you use SRV records, this is not always possible, you can configure things manually:
+
+```
+mcollective_choria::common_config:
+  "puppetserver_host": "puppet1.example.net"
+  "puppetserver_port": 8140
+  "puppetca_host": "ca1.example.net"
+  "puppetca_port": 8140
+  "puppetdb_host": "pdb1.example.net"
+  "puppetdb_port": 8081
+  "middleware_hosts":
+    - "nats1.example.net:4222"
+    - "nats2.example.net:4222"
+    - "nats3.example.net:4222"
+```
