@@ -54,7 +54,7 @@ site {
     db_user       => 'user',
     db_password   => 'secret',
     web_instances => 3,
-    nodes                    => {
+    nodes         => {
       Node['dev1.devco.net'] => Lamp::Mysql['app2'],
       Node['dev2.devco.net'] => Lamp::Webapp['app2-1'],
       Node['dev3.devco.net'] => Lamp::Webapp['app2-2'],
@@ -66,7 +66,7 @@ site {
     db_user       => 'user',
     db_password   => 'secret',
     web_instances => 3,
-    nodes                    => {
+    nodes         => {
       Node['dev1.devco.net'] => Lamp::Mysql['app1'],
       Node['dev2.devco.net'] => Lamp::Webapp['app1-1'],
       Node['dev3.devco.net'] => Lamp::Webapp['app1-2'],
