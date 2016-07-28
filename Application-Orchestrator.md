@@ -215,7 +215,7 @@ the site and also groups of them and the order to run in.
      4. Wait for it to become idle, exit if they do not go idle after a long time
      5. Disable them all
      6. If any of the nodes had failed resources, fail
-  5. Enable all the nodes
+  5. Enable all the nodes on success, Disable all the nodes on fail since the stack is now inconsistent
 
 There is some improvements to be made, specifically there's a small window between
 running the nodes and disabling them again that another run can start, end of the
