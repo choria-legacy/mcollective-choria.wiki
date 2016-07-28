@@ -194,7 +194,7 @@ mcollective_agent_puppet::policies:
 
 IF you run the Puppet Daemon you must set this, it's actually a good idea to just set this always:
 
-```
+```yaml
 mcollective_agent_puppet::config:
   signal_daemon: false
 ```
