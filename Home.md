@@ -70,16 +70,27 @@ Grab the `ripienaar/mcollective` module, it should bring in Choria and a number 
 include mcollective
 ```
 
+The NATS client Gem is based on Event Machine and needs compilers everywhere, if you do not install compilers already set the below options in hiera - these values are correct for RedHat:
+
+```yaml
+mcollective_choria::package_dependencies:
+  "gcc": present
+  "gcc-c++": present
+  "make": present
+```
+
+You can install the Event Machine yourself and bypass needing compilers, see below in the `Optional Next Steps` section.
+
+This should be enough to get the nodes going in a secure setup, SSL and TLS all in use etc. 
+
+Various things are configurable - for example by default not all machines are configured as `clients`.  Default security policy is `deny-all`, so you must configure policies.
+
 All configuration is done using Hiera (though you can pass in arguments directly or from a ENC of course).
 
 ```
-# a node with this will have the `mco` cli
+# you must have a node that will have the `mco` cli
 mcollective::client: true
 
-# enable PuppetDB discovery as default, requires --dm choria on CLI otherwise
-mcollective::client_config:
-  default_discovery_method: "choria"
-  
 # allows my cert to perform any actions on any nodes, default is deny, uses actionpolicy
 mcollective::site_policies:
   - action: "allow"
@@ -87,15 +98,6 @@ mcollective::site_policies:
     actions: "*"
     facts: "*"
     classes: "*"
-
-# if you wish to manage EventMachine yourself, perhaps using native packages, set this:
-# mcollective_choria::manage_gem_dependencies: false
-
-# installs compilers on your node if you do not already and do not manage the EventMachine yourself
-mcollective_choria::package_dependencies:
-  "gcc": present
-  "gcc-c++": present
-  "make": present
 ```
 
 At this point you should have a fully configured suite of plugins, your clients each need unique certificates, they get this by running:
@@ -109,6 +111,43 @@ This will make a certificate request to the Puppet CA where the administrators h
 You can now use the [Puppet Agent](https://github.com/puppetlabs/mcollective-puppet-agent), [Package Agent](https://github.com/puppetlabs/mcollective-package-agent), [Service Agent](https://github.com/puppetlabs/mcollective-service-agent) and [File Manager Agent](https://github.com/puppetlabs/mcollective-filemgr-agent).
 
 ## Optional Next Steps
+### PuppetDB Discovery as Default
+
+If you have PuppetDB and run your Puppet agent regularly you might want to use PuppetDB as discovery source, configure this in Hiera
+
+```yaml
+mcollective::client_config:
+  default_discovery_method: "choria"
+```
+
+### Additional Plugins
+
+The `puppetlabs-agent-puppetca` is packaged as a module and you can install it on your Puppet Master and on clients.
+
+This is a good example of one that only gets installed on a select few places with client files elsewhere.
+
+Install it everywhere, disable the server component everywhere.  Client disabled by default.
+
+```yaml
+# common.yaml
+mcollective_agent_puppetca::server: false
+
+mcollective::plugin_classes:
+  - "mcollective_agent_puppetca"
+```
+
+Enable the server component on your Puppet Masters
+
+```yaml
+mcollective_agent_puppetca::server: true
+```
+
+Configure a node to be a mcollective client, PuppetDB client installs automatically.
+
+```yaml
+# client.example.net.yaml
+mcollective::client: true
+```
 
 ### Authorization, Auditing and Authentication
 
@@ -172,6 +211,16 @@ You'd set these settings like:
 mcollective_choria::server_config:
   certname_whitelist = jack,jill,/\.mcollective$/
 ```
+
+### Install Event Machine on your own
+
+If you do not wish to put compilers on your nodes or just want to package your own Event Machine you can set this:
+
+```yaml
+mcollective_choria::manage_gem_dependencies: false
+```
+
+This will bypass the gem management and you have to arrange for Event Machine to be in the AIO Puppet.
 
 ### Manual config service locations
 
