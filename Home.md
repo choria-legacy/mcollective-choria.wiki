@@ -26,6 +26,8 @@ If you want to use the Cross node Application Orchestrator you need to be using 
 
 The NATS gem requires EventMachine which unfortunately needs compilers on your nodes.  If you wish to package your gems yourself you can do that.
 
+If using NATS and using a cluster of NATS brokers, you need all your MCollective Servers and Clients to connect to each of the cluster on port `4222` and the NATS brokers must be able to connect to each other on port `4223`.  If you want to use the Collectd stats gathering `localhost` of each NATS broker must be able to connec to port `8222`.
+
 ### NATS middleware
 
 You need a middleware broker, these plugins are built around [NATS.io](https://nats.io).  Ideally you would deploy it over exactly 3 machines but a single machine can do for testing.
