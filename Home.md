@@ -83,6 +83,16 @@ You can install the Event Machine yourself and bypass needing compilers, see bel
 
 This should be enough to get the nodes going in a secure setup, SSL and TLS all in use etc. 
 
+At this point you should have a fully configured suite of plugins, your clients each need unique certificates, they get this by running:
+
+```
+$ mco choria request_cert
+```
+
+**NOTE:** It is not advisable to run `mco` commands as the root user, for this reason the above command will only really work as non root.
+
+This will make a certificate request to the Puppet CA where the administrators have to sign it, the certname will be in the form `user.mcollective` where `user` is your user name.
+
 Various things are configurable - for example by default not all machines are configured as `clients`.  Default security policy is `deny-all`, so you must configure policies.
 
 All configuration is done using Hiera (though you can pass in arguments directly or from a ENC of course).
@@ -99,14 +109,6 @@ mcollective::site_policies:
     facts: "*"
     classes: "*"
 ```
-
-At this point you should have a fully configured suite of plugins, your clients each need unique certificates, they get this by running:
-
-```
-$ mco choria request_cert
-```
-
-This will make a certificate request to the Puppet CA where the administrators have to sign it, the certname will be in the form `user.mcollective` where `user` is your user name.
 
 You can now use the [Puppet Agent](https://github.com/puppetlabs/mcollective-puppet-agent), [Package Agent](https://github.com/puppetlabs/mcollective-package-agent), [Service Agent](https://github.com/puppetlabs/mcollective-service-agent) and [File Manager Agent](https://github.com/puppetlabs/mcollective-filemgr-agent).
 
