@@ -85,7 +85,13 @@ You can install the Event Machine yourself and bypass needing compilers, see bel
 
 This should be enough to get the nodes going in a secure setup, SSL and TLS all in use etc. 
 
-At this point you should have a fully configured suite of plugins, your clients each need unique certificates, they get this by running:
+At this point you should have a fully configured suite of plugins and you're ready to designate some machines as clients - where you interact with MCollective using the `mco` command. Create the following Hiera data for the nodes you choose:
+
+```
+mcollective::client: true
+```
+
+Your client users each need unique certificates to identify them to the MCollective security system, they get this by running:
 
 ```
 $ mco choria request_cert
@@ -100,9 +106,6 @@ Various things are configurable - for example by default not all machines are co
 All configuration is done using Hiera (though you can pass in arguments directly or from a ENC of course).
 
 ```
-# you must have a node that will have the `mco` cli
-mcollective::client: true
-
 # allows my cert to perform any actions on any nodes, default is deny, uses actionpolicy
 mcollective::site_policies:
   - action: "allow"
