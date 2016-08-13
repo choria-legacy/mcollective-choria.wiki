@@ -66,12 +66,6 @@ In the Optional Next Steps section configuring these manually without DNS is cov
 
 ### Configure MCollective
 
-Grab the `ripienaar/mcollective` module, it should bring in Choria and a number of other modules and include it on your nodes:
-
-```
-include mcollective
-```
-
 The NATS client Gem is based on Event Machine and needs compilers everywhere, if you do not install compilers already set the below options in hiera - these values are correct for RedHat:
 
 ```yaml
@@ -82,6 +76,19 @@ mcollective_choria::package_dependencies:
 ```
 
 You can install the Event Machine yourself and bypass needing compilers, see below in the `Optional Next Steps` section.
+
+If you do not configure your system to add the `puppet` executable to a directory in PATH and until [MCOP-576](https://tickets.puppetlabs.com/browse/MCOP-576) is fixed you have to add some data to configure the Puppet plugin, adjust for windows based on your setup:
+
+```
+mcollective_agent_puppet::server_config:
+  "command": "/opt/puppetlabs/bin/puppet agent"
+```
+
+Grab the `ripienaar/mcollective` module, it should bring in Choria and a number of other modules and include it on your nodes:
+
+```
+include mcollective
+```
 
 This should be enough to get the nodes going in a secure setup, SSL and TLS all in use etc. 
 
