@@ -82,6 +82,7 @@ If you do not configure your system to add the `puppet` executable to a director
 ```
 mcollective_agent_puppet::server_config:
   "command": "/opt/puppetlabs/bin/puppet agent"
+  "config": "/etc/puppetlabs/puppet/puppet.conf"
 ```
 
 Grab the `ripienaar/mcollective` module, it should bring in Choria and a number of other modules and include it on your nodes:
