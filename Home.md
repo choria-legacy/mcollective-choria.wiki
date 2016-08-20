@@ -187,7 +187,7 @@ The format of policies are those accepted by the [Action Policy](https://github.
 Individual plugin packages can be configured via Hiera too:
 
 ```
-mcollective_agent_puppet::common_config:
+mcollective_agent_puppet::config:
   "splay": false
   "signal_daemon": true
 ```
