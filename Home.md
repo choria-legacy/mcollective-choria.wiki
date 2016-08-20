@@ -242,7 +242,7 @@ This will bypass the gem management and you have to arrange for Event Machine to
 It's strongly recommended that you use SRV records, this is not always possible, you can configure things manually:
 
 ```
-mcollective_choria::common_config:
+mcollective_choria::config:
   "puppetserver_host": "puppet1.example.net"
   "puppetserver_port": 8140
   "puppetca_host": "ca1.example.net"
