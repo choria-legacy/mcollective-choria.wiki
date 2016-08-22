@@ -20,7 +20,7 @@ Includes:
 
 You must use the AIO version of Puppet and it must be communicating with a Puppet Master / Puppet Server, it needs the standard named SSL certificates in place.
 
-If you want to optionally use PuppetDB as a cached discovery source for MCollective you need to use PuppetDB newer than `4.0.0` and it needs to reachable over HTTPS from your client machines.
+If you want to optionally use PuppetDB as a cached discovery source for MCollective you need to use PuppetDB newer than `4.2.1` and it needs to reachable over HTTPS from your client machines.
 
 If you want to use the Cross node Application Orchestrator you need to be using Puppet Server and configure it to enable this feature.
 
