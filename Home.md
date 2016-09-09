@@ -45,7 +45,7 @@ class{"nats":
 
 For a single machine you can just `include nats`.
 
-If you installed a single node only on your Puppet Master/Puppet Server and it's resolvable as `puppet` then ensure your nodes can communicate on port `4222` and that should be it.
+**NOTE** If you installed a single node only on your Puppet Master/Puppet Server and it's resolvable as `puppet` then ensure your nodes can communicate on port `4222` and that should be it.  Otherwise refer to the sections `DNS SRV Records` or `Manual config service locations` to configure the location of your NATS cluster.
 
 ### DNS SRV Records
 
