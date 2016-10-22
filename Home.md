@@ -77,14 +77,6 @@ mcollective_choria::package_dependencies:
 
 You can install the Event Machine yourself and bypass needing compilers, see below in the `Optional Next Steps` section.
 
-If you do not configure your system to add the `puppet` executable to a directory in PATH and until [MCOP-576](https://tickets.puppetlabs.com/browse/MCOP-576) is fixed you have to add some data to configure the Puppet plugin, adjust for windows based on your setup:
-
-```
-mcollective_agent_puppet::server_config:
-  "command": "/opt/puppetlabs/bin/puppet agent"
-  "config": "/etc/puppetlabs/puppet/puppet.conf"
-```
-
 Grab the `ripienaar/mcollective` module, it should bring in Choria and a number of other modules and include it on your nodes:
 
 ```
