@@ -127,6 +127,8 @@ mcollective::client_config:
   default_discovery_method: "choria"
 ```
 
+See [Discovery-PuppetDB](Discovery-PuppetDB) for more detailed information about this discovery method.
+
 ### Additional Plugins
 
 The `puppetlabs-agent-puppetca` is packaged as a module and you can install it on your Puppet Master and on clients.
