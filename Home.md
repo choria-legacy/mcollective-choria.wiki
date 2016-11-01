@@ -8,7 +8,7 @@ Includes:
 
    * A Security Plugin for AIO Puppet including a tool to make client certificates
    * A Connector using [NATS.io](https://nats.io)
-   * A [Discovery plugin for PuppetDB](../Discovery-PuppetDB)
+   * A [Discovery plugin for PuppetDB](Discovery-PuppetDB)
    * An Orchestrator for the [Puppet Multi Node Applications](https://docs.puppet.com/pe/latest/app_orchestration_overview.html)
    * Shared configuration of SSL and other properties
    * Support for SRV records for configuration to attain a zero config setup
