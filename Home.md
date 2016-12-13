@@ -208,15 +208,15 @@ mcollective_choria::server_config:
   certname_whitelist = jack,jill,/\.mcollective$/
 ```
 
-### Install Event Machine on your own
+### Install the `nats-pure` gem on your own
 
-If you do not wish to put compilers on your nodes or just want to package your own Event Machine you can set this:
+If you want to package your own `nats-pure` gem you can set this:
 
 ```yaml
 mcollective_choria::manage_gem_dependencies: false
 ```
 
-This will bypass the gem management and you have to arrange for Event Machine to be in the AIO Puppet.
+This will bypass the gem management and you have to arrange for the gem to be in the AIO Puppet.
 
 ### Manual config service locations
 
