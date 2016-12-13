@@ -24,8 +24,6 @@ If you want to optionally use PuppetDB as a cached discovery source for MCollect
 
 If you want to use the Cross node Application Orchestrator you need to be using Puppet Server and configure it to enable this feature.
 
-The NATS gem requires EventMachine which unfortunately needs compilers on your nodes.  If you wish to package your gems yourself you can do that.
-
 If using NATS and using a cluster of NATS brokers, you need all your MCollective Servers and Clients to connect to each of the cluster on port `4222` and the NATS brokers must be able to connect to each other on port `4223`.  If you want to use the Collectd stats gathering `localhost` of each NATS broker must be able to connec to port `8222`.
 
 ### NATS middleware
@@ -65,17 +63,6 @@ If you do not set the CA and DB addresses they will use `_x-puppet._tcp`.  The d
 In the Optional Next Steps section configuring these manually without DNS is covered.
 
 ### Configure MCollective
-
-The NATS client Gem is based on Event Machine and needs compilers everywhere, if you do not install compilers already set the below options in hiera - these values are correct for RedHat:
-
-```yaml
-mcollective_choria::package_dependencies:
-  "gcc": present
-  "gcc-c++": present
-  "make": present
-```
-
-You can install the Event Machine yourself and bypass needing compilers, see below in the `Optional Next Steps` section.
 
 Grab the `ripienaar/mcollective` module, it should bring in Choria and a number of other modules and include it on your nodes:
 
